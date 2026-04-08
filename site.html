@@ -1,0 +1,696 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MaGiu Café - Bistrô & Cafeteria em Cascavel CE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- ESTILOS CSS --- */
+        :root {
+            --primary-color: #3e2723; /* Marrón oscuro para textos y fondo principal */
+            --secondary-color: #f5eadd; /* Crema suave para fondo secundario */
+            --accent-color: #81c784; /* Verde sage suave para acentos (basado en el logo) */
+            --text-on-dark: #fff8f0;
+            --text-on-light: #4e342e;
+            --shadow: 0 4px 12px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--secondary-color);
+            color: var(--text-on-light);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-color);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* --- Estilos Generales de Secciones --- */
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 50px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- CABECERA (Header) --- */
+        header {
+            background-color: var(--primary-color);
+            color: var(--text-on-dark);
+            padding: 20px 40px;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            padding: 10px 40px;
+            background-color: rgba(62, 39, 35, 0.95);
+        }
+
+        .header-logo {
+            font-size: 24px;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--accent-color);
+        }
+
+        .header-cta {
+            padding: 10px 20px;
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            font-weight: 600;
+            border-radius: 25px;
+            transition: var(--transition);
+        }
+
+        .header-cta:hover {
+            background-color: #689f38;
+            transform: translateY(-2px);
+        }
+
+        /* --- SECCIÓN HÉROE (Hero Section) --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&q=80') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+            margin-top: 70px; /* Compensa la cabecera fija */
+        }
+
+        .hero h1 {
+            color: white;
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            padding: 15px 35px;
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            font-weight: 700;
+            border-radius: 30px;
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+
+        .hero-btn:hover {
+            background-color: #689f38;
+            transform: translateY(-3px) scale(1.05);
+        }
+
+        /* --- SECCIÓN SOBRE NOSOTROS --- */
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text {
+            padding-right: 20px;
+        }
+
+        .about h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        /* --- SECCIÓN CARDÁPIO --- */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .menu-category-title {
+            grid-column: 1 / -1;
+            text-align: center;
+            margin: 60px 0 30px;
+            font-size: 2rem;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 10px;
+        }
+
+        .menu-item-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .menu-item-card:hover {
+            box-shadow: var(--shadow);
+            transform: translateY(-5px);
+        }
+
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 10px;
+        }
+
+        .menu-item-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--primary-color);
+        }
+
+        .menu-item-price {
+            color: var(--accent-color);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .menu-item-desc {
+            font-size: 0.9rem;
+            color: #777;
+            margin-bottom: 15px;
+        }
+
+        .menu-item-btn {
+            width: 100%;
+            padding: 10px;
+            background-color: var(--primary-color);
+            color: var(--text-on-dark);
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .menu-item-btn:hover {
+            background-color: #2b1b17;
+        }
+
+        /* --- SECCIÓN CONTACTO --- */
+        .contact {
+            background-color: var(--primary-color);
+            color: var(--text-on-dark);
+        }
+
+        .contact h2, .contact .section-subtitle {
+            color: var(--text-on-dark);
+        }
+
+        .contact-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 50px;
+            justify-content: center;
+            margin-top: 50px;
+        }
+
+        .contact-info, .contact-hours {
+            flex: 1;
+            min-width: 300px;
+            max-width: 450px;
+        }
+
+        .contact-card {
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 10px;
+            height: 100%;
+        }
+
+        .contact h3 {
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .contact p {
+            margin-bottom: 10px;
+        }
+
+        .contact strong {
+            color: var(--accent-color);
+        }
+
+        /* --- PANORAMA GENERAL DEL CARRITO (Sidepanel) --- */
+        #cart-panel {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100vh;
+            background-color: white;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            z-index: 2000;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+            overflow-y: auto;
+        }
+
+        #cart-panel.open {
+            right: 0;
+        }
+
+        #cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 10px;
+        }
+
+        #cart-header h2 {
+            font-size: 1.8rem;
+        }
+
+        #close-cart {
+            font-size: 2rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #999;
+        }
+
+        #cart-items-container {
+            flex-grow: 1;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .cart-item-info h4 {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .cart-item-qty {
+            font-size: 0.9rem;
+            color: #777;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .cart-qty-btn {
+            width: 25px;
+            height: 25px;
+            background-color: var(--secondary-color);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 700;
+            color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .cart-qty-btn:hover {
+            background-color: #e5d8c8;
+        }
+
+        #cart-total {
+            margin-top: 20px;
+            border-top: 2px solid var(--secondary-color);
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+        }
+
+        #whatsapp-order-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            border: none;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        #whatsapp-order-btn:hover {
+            background-color: #689f38;
+            transform: translateY(-2px);
+        }
+
+        /* --- RESPONSIVIDAD (Mobile First) --- */
+        @media (max-width: 768px) {
+            header { padding: 10px 20px; flex-direction: column; gap: 10px; }
+            nav ul { gap: 15px; font-size: 12px; flex-wrap: wrap; justify-content: center;}
+            .hero h1 { font-size: 2.5rem; }
+            .hero p { font-size: 1.1rem; }
+            .about { grid-template-columns: 1fr; }
+            .contact-content { flex-direction: column; }
+            #cart-panel { width: 100%; right: -100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="main-header">
+        <div class="header-logo">MaGiu Café</div>
+        <nav>
+            <ul>
+                <li><a href="#about">Sobre Nós</a></li>
+                <li><a href="#menu">Cardápio</a></li>
+                <li><a href="#contact">Contato</a></li>
+            </ul>
+        </nav>
+        <a href="#menu" class="header-cta" onclick="toggleCartPanel()">Ver Pedido</a>
+    </header>
+
+    <section id="hero" class="hero">
+        <div>
+            <h1>Bem-vindo ao MaGiu Café</h1>
+            <p>O seu refúgio acolhedor em Cascavel CE. Delicie-se com cafés especiais, lanches deliciosos e um ambiente para criar memórias.</p>
+            <a href="#menu" class="hero-btn">Explore o Cardápio & Peça</a>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="about-text">
+            <h2>Nossa Essência</h2>
+            <p>Mais do que uma cafeteria, somos o seu bistrô local. Com grãos selecionados e receitas repletas de sabor, o MaGiu Café foi criado para oferecer uma experiência única. Localizados no coração de Cascavel, CE, convidamos você a desacelerar e saborear a vida.</p>
+        </div>
+        <div class="about-image">
+            <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=60" alt="Interior do MaGiu Café">
+        </div>
+    </section>
+
+    <section id="menu">
+        <h2 class="section-title">O Que Temos Para Hoje</h2>
+        <p class="section-subtitle">Delícias para todas as horas. Selecione os seus favoritos abaixo.</p>
+
+        <div class="menu-grid">
+            </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2 class="section-title">Vem Visitar</h2>
+        <p class="section-subtitle">Estamos ansiosos para te receber.</p>
+
+        <div class="contact-content">
+            <div class="contact-info">
+                <div class="contact-card">
+                    <h3>Onde Estamos</h3>
+                    <p>Rua Professor Jose Antonio Queiroz,</p>
+                    <p>Cascavel CE, 62850-000, Brasil</p>
+                    <p><strong>WhatsApp:</strong> +55 85 9173-7643</p>
+                </div>
+            </div>
+            <div class="contact-hours">
+                <div class="contact-card">
+                    <h3>Horário de Funcionamento</h3>
+                    <p><strong>Seg a Sex:</strong> 08:00 – 19:30</p>
+                    <p><strong>Sáb e Dom:</strong> 09:00 – 18:00</p>
+                    <p>Estamos abertos agora!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="cart-panel">
+        <div id="cart-header">
+            <h2>Seu Pedido</h2>
+            <button id="close-cart" onclick="toggleCartPanel()">&times;</button>
+        </div>
+        <div id="cart-items-container">
+            </div>
+        <div id="cart-total">
+            <span>Total:</span>
+            <span id="cart-grand-total">R$ 0,00</span>
+        </div>
+        <button id="whatsapp-order-btn" onclick="sendOrderViaWhatsApp()">🛒 Enviar Pedido via WhatsApp</button>
+    </div>
+
+    <script>
+        // --- DADOS DO CARDÁPIO (Baseados nas imagens) ---
+        // Você pode editar este array para atualizar os itens e preços.
+        const menuItems = [
+            // BEBIDAS FRIAS
+            { category: 'Bebidas Frias', name: 'Iced Latte', price: 11.00, desc: 'Dose de espresso, leite vaporizado cremoso, gelo, baunilha ou caramelo.' },
+            { category: 'Bebidas Frias', name: 'Cappuccino Ice', price: 13.00, desc: 'Cappuccino, gelo, chantilly e calda de chocolate.' },
+            { category: 'Bebidas Frias', name: 'Frapês 250ml', price: 15.00, desc: 'Cappuccino, Kit Kat, Oreo, Doce de Leite ou Ninho com Nutella.' },
+            { category: 'Bebidas Frias', name: 'Affogato 130ml', price: 12.00, desc: 'Dose de espresso com sorvete de creme e chantilly.' },
+            
+            // BEBIDAS QUENTES
+            { category: 'Bebidas Quentes', name: 'Café Espresso Latte', price: 10.00, desc: 'Dose de espresso com leite cremoso.' },
+            { category: 'Bebidas Quentes', name: 'Café Canelinha', price: 10.00, desc: 'Dose de espresso, leite e canela.' },
+            { category: 'Bebidas Quentes', name: 'Café Mocha', price: 12.00, desc: 'Dose de espresso, leite e calda de chocolate.' },
+
+            // LANCHES
+            { category: 'Salgados & Lanches', name: 'Croissant Misto', price: 14.00, desc: 'Queijo mussarela e presunto no croissant.' },
+            { category: 'Salgados & Lanches', name: 'Croissant Caprese', price: 14.00, desc: 'Queijo, tomate e manjericão.' },
+            { category: 'Salgados & Lanches', name: 'Sanduíche Fit', price: 9.00, desc: 'Pão integral, patê de peru e salada.' },
+            { category: 'Salgados & Lanches', name: 'Tapioca Tradicional', price: 6.00, desc: 'Tapioca simples.' },
+
+            // DOCES & SOBREMESAS
+            { category: 'Doces & Sobremesas', name: 'Cheesecake Fatia', price: 17.00, desc: 'Sabores: frutas vermelhas, Nutella ou pistache.' },
+            { category: 'Doces & Sobremesas', name: 'Brownie Tradicional', price: 7.00, desc: 'Pedaço do nosso brownie clássico.' },
+            { category: 'Doces & Sobremesas', name: 'Waffle de Avelã', price: 15.00, desc: 'Waffle com creme de avelã e morango.' },
+        ];
+
+        // --- LÓGICA DO CARRITO ---
+        let cart = [];
+
+        // Inicializar o menu na página
+        function renderMenu() {
+            const menuGrid = document.querySelector('.menu-grid');
+            let currentCategory = '';
+
+            menuItems.forEach(item => {
+                if (item.category !== currentCategory) {
+                    currentCategory = item.category;
+                    const categoryTitle = document.createElement('h3');
+                    categoryTitle.classList.add('menu-category-title');
+                    categoryTitle.textContent = currentCategory;
+                    menuGrid.appendChild(categoryTitle);
+                }
+
+                const itemCard = document.createElement('div');
+                itemCard.classList.add('menu-item-card');
+                itemCard.innerHTML = `
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <span class="menu-item-name">${item.name}</span>
+                            <span class="menu-item-price">R$ ${item.price.toFixed(2)}</span>
+                        </div>
+                        <p class="menu-item-desc">${item.desc}</p>
+                    </div>
+                    <button class="menu-item-btn" onclick="addToCart('${item.name}')">➕ Adicionar</button>
+                `;
+                menuGrid.appendChild(itemCard);
+            });
+        }
+
+        // Adicionar item ao carrinho
+        function addToCart(itemName) {
+            const existingItem = cart.find(item => item.name === itemName);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                const itemData = menuItems.find(item => item.name === itemName);
+                cart.push({ ...itemData, quantity: 1 });
+            }
+            updateCart();
+            openCartPanel();
+        }
+
+        // Atualizar o display do carrinho
+        function updateCart() {
+            const container = document.getElementById('cart-items-container');
+            const totalDisplay = document.getElementById('cart-grand-total');
+            container.innerHTML = '';
+            let total = 0;
+
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+
+                const cartItem = document.createElement('div');
+                cartItem.classList.add('cart-item');
+                cartItem.innerHTML = `
+                    <div class="cart-item-info">
+                        <h4>${item.name}</h4>
+                        <span class="cart-item-qty">R$ ${item.price.toFixed(2)} x ${item.quantity}</span>
+                    </div>
+                    <div class="cart-item-controls">
+                        <button class="cart-qty-btn" onclick="changeQty('${item.name}', -1)">-</button>
+                        <span>${item.quantity}</span>
+                        <button class="cart-qty-btn" onclick="changeQty('${item.name}', 1)">+</button>
+                    </div>
+                `;
+                container.appendChild(cartItem);
+            });
+
+            totalDisplay.textContent = `R$ ${total.toFixed(2)}`;
+        }
+
+        // Alterar quantidade de item no carrinho
+        function changeQty(itemName, change) {
+            const itemIndex = cart.findIndex(item => item.name === itemName);
+            if (itemIndex > -1) {
+                cart[itemIndex].quantity += change;
+                if (cart[itemIndex].quantity <= 0) {
+                    cart.splice(itemIndex, 1);
+                }
+            }
+            updateCart();
+        }
+
+        // --- LÓGICA DE WHATSAPP ---
+        function sendOrderViaWhatsApp() {
+            if (cart.length === 0) {
+                alert("Seu carrinho está vazio! Adicione alguns itens antes de pedir.");
+                return;
+            }
+
+            const phoneNumber = "558591737643"; // Número do MaGiu Café (sem espaços ou +)
+            let message = "Olá MaGiu Café! Gostaria de fazer o seguinte pedido:\n\n";
+            let total = 0;
+
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                message += `*${item.quantity}x ${item.name}* (R$ ${item.price.toFixed(2)} cada)\n`;
+            });
+
+            message += `\n*Total do Pedido: R$ ${total.toFixed(2)}*\n\n`;
+            message += "Por favor, me confirme a aceitação do pedido. Obrigado!";
+
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // --- INTERAÇÕES DE UI ---
+        function toggleCartPanel() {
+            const panel = document.getElementById('cart-panel');
+            panel.classList.toggle('open');
+        }
+
+        function openCartPanel() {
+            document.getElementById('cart-panel').classList.add('open');
+        }
+
+        // Efeito de rolagem no cabeçalho
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('main-header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Inicializar na carga da página
+        window.onload = function() {
+            renderMenu();
+        };
+    </script>
+</body>
+</html>
